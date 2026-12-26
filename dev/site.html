@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Companion dev site</title>
+		<style>
+			body { font: 13px system-ui, sans-serif; margin: 16px; }
+			pre { background: #f4f4f4; padding: 8px; max-height: 480px; overflow: auto; }
+		</style>
+	</head>
+	<body>
+		<h1>Companion dev site</h1>
+		<p>
+			<button id="connect" type="button">Connect</button>
+		</p>
+		<p>
+			<button data-cmd="status" type="button">status</button>
+			<button data-cmd="account.add" data-args='{"acceptedTerms":1}' type="button">add (QR)</button>
+			<button data-cmd="inventory.get" type="button">inventory.get</button>
+			<button id="casket" type="button">casket.contents (first storage unit)</button>
+			<button data-cmd="casket.move" data-args='{"casketId":"1","itemIds":["2"],"direction":"in"}' type="button">casket.move (expect INTERNAL)</button>
+			<button data-cmd="account.disconnect" type="button">disconnect</button>
+		</p>
+		<canvas id="qr" hidden aria-label="Steam login QR code"></canvas>
+		<pre id="log" aria-live="polite"></pre>
+		<script type="module" src="./site.ts"></script>
+	</body>
+</html>

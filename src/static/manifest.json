@@ -1,0 +1,45 @@
+{
+	"manifest_version": 3,
+	"name": "Skin Grabbers",
+	"description": "Shows and organises your CS2 inventory and storage units on skingrabbers.com, and changes items when you approve it.",
+	"minimum_chrome_version": "116",
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "companion@skingrabbers.com",
+			"strict_min_version": "153.0",
+			"data_collection_permissions": {
+				"required": ["personallyIdentifyingInfo"]
+			}
+		}
+	},
+	"icons": {
+		"16": "icons/icon16.png",
+		"32": "icons/icon32.png",
+		"48": "icons/icon48.png",
+		"128": "icons/icon128.png"
+	},
+	"permissions": ["alarms", "offscreen", "storage"],
+	"host_permissions": ["https://api.steampowered.com/*"],
+	"action": {
+		"default_popup": "popup/popup.html",
+		"default_icon": {
+			"16": "icons/icon16.png",
+			"32": "icons/icon32.png"
+		}
+	},
+	"background": {
+		"service_worker": "background.js",
+		"scripts": ["background.js"]
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://steamcommunity.com/robots.txt*"],
+			"js": ["content_scripts/steam_runtime.js"],
+			"all_frames": true,
+			"run_at": "document_start"
+		}
+	],
+	"content_security_policy": {
+		"extension_pages": "script-src 'self'; object-src 'self'"
+	}
+}

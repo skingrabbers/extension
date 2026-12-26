@@ -1,0 +1,42 @@
+{
+	"compilerOptions": {
+		"paths": {
+			"~/*": [
+				"./src/*"
+			]
+		},
+		"moduleResolution": "bundler",
+		"resolvePackageJsonExports": true,
+		"resolvePackageJsonImports": true,
+		"target": "ES2024",
+		"module": "ESNext",
+		"outDir": "dist",
+		"allowJs": true,
+		"checkJs": true,
+		"declaration": true,
+		"importHelpers": true,
+		"noEmitHelpers": false,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"strict": true,
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"skipLibCheck": true,
+		"types": [
+			"bun",
+			"chrome"
+		]
+	},
+	"include": [
+		"src/**/*",
+		"scripts/**/*",
+		"test/**/*",
+		"dev/**/*",
+		"vendor/**/*"
+	],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"reference"
+	]
+}

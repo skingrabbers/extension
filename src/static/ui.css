@@ -1,0 +1,190 @@
+/* Skin Grabbers site tokens, copied from the site stylesheet, not imported. */
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 100 900;
+	src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+	color-scheme: dark;
+	--base-100: #1c1c1e;
+	--base-200: #242426;
+	--base-300: #303033;
+	--content: #ececec;
+	--primary: #f44e53;
+	--primary-content: #140405;
+	--secondary: #f2f2f2;
+	--secondary-content: #141414;
+	--error: #f44e53;
+	--warning: #f2b63a;
+	--success: #2fcf8b;
+	--rim: rgb(255 255 255 / 0.06);
+	--rim-lit: rgb(255 255 255 / 0.2);
+	--radius-field: 0.75rem;
+	--radius-box: 1.25rem;
+	--muted: color-mix(in oklab, var(--content) 62%, transparent);
+	--line: color-mix(in oklab, var(--content) 10%, transparent);
+	--tint: color-mix(in oklab, var(--content) 5%, transparent);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--base-100);
+}
+
+body {
+	margin: 0;
+	color: var(--content);
+	font: 14px/1.45 "Inter", ui-sans-serif, system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+	margin: 0;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+p {
+	margin: 0;
+}
+
+a {
+	color: inherit;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.brand img {
+	width: 30px;
+	height: 30px;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.small {
+	font-size: 12px;
+}
+
+/* The site's card: a thin tint, a rim lit from the top left, box radius. */
+.card {
+	background: linear-gradient(
+		color-mix(in oklab, var(--base-200) 70%, transparent),
+		color-mix(in oklab, var(--base-200) 55%, transparent)
+	);
+	border: 1px solid var(--rim);
+	border-top-color: var(--rim-lit);
+	border-left-color: var(--rim-lit);
+	border-radius: var(--radius-box);
+}
+
+/* daisyUI btn at the site's settings: field radius, medium weight. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-field);
+	background: var(--tint);
+	color: var(--content);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+	text-decoration: none;
+	transition:
+		background-color 120ms ease-out,
+		scale 120ms ease-out;
+}
+
+.btn:hover:not(:disabled) {
+	background: color-mix(in oklab, var(--content) 10%, transparent);
+}
+
+.btn:active:not(:disabled) {
+	scale: 0.97;
+}
+
+.btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.btn:focus-visible {
+	outline: 2px solid var(--content);
+	outline-offset: 2px;
+}
+
+.btn-primary {
+	border-color: transparent;
+	background: var(--primary);
+	color: var(--primary-content);
+}
+
+.btn-primary:hover:not(:disabled) {
+	background: color-mix(in oklab, var(--primary) 85%, black);
+}
+
+.btn-secondary {
+	border-color: transparent;
+	background: var(--secondary);
+	color: var(--secondary-content);
+}
+
+.btn-secondary:hover:not(:disabled) {
+	background: color-mix(in oklab, var(--secondary) 85%, var(--base-300));
+}
+
+.btn-ghost {
+	border-color: transparent;
+	background: transparent;
+}
+
+.btn-sm {
+	min-height: 28px;
+	padding: 0 10px;
+	font-size: 12px;
+}
+
+/* The site's error toast, inline. */
+.alert {
+	padding: 10px 12px;
+	border: 1px solid color-mix(in oklab, var(--error) 35%, transparent);
+	border-radius: var(--radius-field);
+	background: color-mix(in oklab, var(--error) 12%, transparent);
+	font-size: 13px;
+}
+
+/* Matches the site's pop-in: menus and panes grow from where they open. */
+.pop-in {
+	animation: pop-in 160ms ease-out;
+}
+
+@keyframes pop-in {
+	from {
+		opacity: 0;
+		scale: 0.96;
+	}
+}
+
+[hidden] {
+	display: none !important;
+}

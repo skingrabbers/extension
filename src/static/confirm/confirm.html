@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Confirm item change · Skin Grabbers</title>
+		<link rel="stylesheet" href="../ui.css" />
+		<style>
+			body { padding: 20px; display: grid; gap: 16px; }
+			h1 { font-size: 20px; }
+			.items { list-style: none; margin: 0; padding: 4px 14px; }
+			.items li { padding: 9px 0; overflow-wrap: anywhere; }
+			.website { display: flex; gap: 10px; align-items: center; margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--line); }
+			.website img { width: 64px; height: 48px; object-fit: contain; flex: none; }
+			.item-fate { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+			.item-fate.consumed { color: var(--warning); }
+			.consequences { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+			.items li + li { border-top: 1px solid var(--line); }
+			.item-name { font-weight: 600; }
+			.new-name { padding: 9px 14px; }
+			.new-name .item-name { display: block; overflow-wrap: anywhere; white-space: pre-wrap; }
+			.item-id { font-family: ui-monospace, monospace; }
+			.actions { display: flex; gap: 8px; justify-content: flex-end; }
+		</style>
+	</head>
+	<body>
+		<div class="brand"><img src="../icons/icon48.png" alt="" />Skin Grabbers</div>
+		<h1 id="title">Loading…</h1>
+		<p id="summary" class="muted" aria-live="polite"></p>
+		<ul id="items" class="card items pop-in" hidden></ul>
+		<div id="new-name-box" class="card new-name" hidden>
+			<div class="small muted">New name</div>
+			<bdi id="new-name" class="item-name"></bdi>
+		</div>
+		<p id="caution" class="alert" hidden></p>
+		<ul id="consequences" class="consequences" hidden></ul>
+		<p id="warning" class="alert" hidden>Only you can approve this here; the website can't approve it for you.</p>
+		<p id="blocked" class="alert" hidden></p>
+		<div id="actions" class="actions" hidden>
+			<button id="deny" class="btn" type="button" autofocus>Deny</button>
+			<button id="approve" class="btn btn-primary" type="button" disabled>Approve</button>
+		</div>
+		<script src="confirm.js"></script>
+	</body>
+</html>

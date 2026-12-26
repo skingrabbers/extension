@@ -1,0 +1,348 @@
+// Only the messages and fields the companion reads or writes. Every field keeps its name, type
+// and number from the upstream definitions: Steam client messages from steam-user 5.3.0's
+// protobufs/*.proto, CS2 GC messages from SteamDatabase/Protobufs csgo/*.proto (cross-checked
+// against node-cs2 2.6.0's generated decoders). Upstream enum-typed fields are declared as their
+// varint wire type, so a value this file does not know is kept instead of dropped.
+// Regenerate with `bun run proto` after editing.
+syntax = "proto2";
+
+// steammessages_base.proto
+
+message CMsgProtoBufHeader {
+	optional fixed64 steamid = 1;
+	optional int32 client_sessionid = 2;
+	optional uint32 routing_appid = 3;
+	optional fixed64 jobid_source = 10 [default = 18446744073709551615];
+	optional fixed64 jobid_target = 11 [default = 18446744073709551615];
+	optional string target_job_name = 12;
+	optional int32 eresult = 13 [default = 2];
+	optional string error_message = 14;
+}
+
+message CMsgMulti {
+	optional uint32 size_unzipped = 1;
+	optional bytes message_body = 2;
+}
+
+message CMsgIPAddress {
+	oneof ip {
+		fixed32 v4 = 1;
+		bytes v6 = 2;
+	}
+}
+
+// steammessages_clientserver_login.proto
+
+message CMsgClientHeartBeat {
+	optional bool send_reply = 1;
+}
+
+message CMsgClientLogon {
+	optional uint32 protocol_version = 1;
+	optional string client_language = 6;
+	optional uint32 client_os_type = 7;
+	optional bool should_remember_password = 8 [default = false];
+	optional .CMsgIPAddress obfuscated_private_ip = 11;
+	optional bytes machine_id = 30;
+	optional uint32 chat_mode = 33 [default = 0];
+	optional string anon_user_target_account_name = 80;
+	optional string machine_name = 96;
+	optional bool supports_rate_limit_response = 102;
+	optional string access_token = 108;
+}
+
+message CMsgClientLogonResponse {
+	optional int32 eresult = 1 [default = 2];
+	optional int32 heartbeat_seconds = 3;
+	optional fixed64 client_supplied_steamid = 20;
+}
+
+message CMsgClientLoggedOff {
+	optional int32 eresult = 1 [default = 2];
+}
+
+message CMsgClientLogOff {
+}
+
+message CMsgClientAccountInfo {
+	optional string persona_name = 1;
+}
+
+// steammessages_clientserver.proto
+
+message CMsgClientGamesPlayed {
+	message GamePlayed {
+		optional fixed64 game_id = 2;
+	}
+
+	repeated .CMsgClientGamesPlayed.GamePlayed games_played = 1;
+}
+
+// k_EMsgClientWalletInfoUpdate 5528, sent on logon and after a purchase (steam-user account.js).
+message CMsgClientWalletInfoUpdate {
+	optional bool has_wallet = 1;
+	optional int32 balance = 2;
+	optional int32 currency = 3;
+	optional int32 balance_delayed = 4;
+	optional int64 balance64 = 5;
+	optional int64 balance64_delayed = 6;
+	optional int32 realm = 7;
+}
+
+// steammessages_clientserver_2.proto
+
+message CMsgGCClient {
+	optional uint32 appid = 1;
+	optional uint32 msgtype = 2;
+	optional bytes payload = 3;
+}
+
+message CMsgClientPlayingSessionState {
+	optional bool playing_blocked = 2;
+	optional uint32 playing_app = 3;
+}
+
+// steammessages_auth.steamclient.proto
+
+message CAuthentication_DeviceDetails {
+	optional string device_friendly_name = 1;
+	optional int32 platform_type = 2; // EAuthTokenPlatformType
+	optional int32 os_type = 3;
+	optional uint32 gaming_device_type = 4;
+}
+
+message CAuthentication_BeginAuthSessionViaQR_Request {
+	optional .CAuthentication_DeviceDetails device_details = 3;
+}
+
+message CAuthentication_AllowedConfirmation {
+	optional int32 confirmation_type = 1; // EAuthSessionGuardType
+	optional string associated_message = 2;
+}
+
+message CAuthentication_BeginAuthSessionViaQR_Response {
+	optional uint64 client_id = 1;
+	optional string challenge_url = 2;
+	optional bytes request_id = 3;
+	optional float interval = 4;
+	repeated .CAuthentication_AllowedConfirmation allowed_confirmations = 5;
+	optional int32 version = 6;
+}
+
+message CAuthentication_PollAuthSessionStatus_Request {
+	optional uint64 client_id = 1;
+	optional bytes request_id = 2;
+}
+
+message CAuthentication_PollAuthSessionStatus_Response {
+	optional uint64 new_client_id = 1;
+	optional string new_challenge_url = 2;
+	optional string refresh_token = 3;
+	optional string access_token = 4;
+	optional bool had_remote_interaction = 5;
+	optional string account_name = 6;
+}
+
+// steammessages_clientserver_appinfo.proto
+
+message CMsgClientPICSProductInfoRequest {
+	message AppInfo {
+		optional uint32 appid = 1;
+		optional uint64 access_token = 2;
+		optional bool only_public_obsolete = 3;
+	}
+
+	repeated .CMsgClientPICSProductInfoRequest.AppInfo apps = 2;
+	optional bool meta_data_only = 3;
+}
+
+message CMsgClientPICSProductInfoResponse {
+	message AppInfo {
+		optional uint32 appid = 1;
+		optional uint32 change_number = 2;
+		optional bool missing_token = 3;
+		optional bytes buffer = 5;
+	}
+
+	repeated .CMsgClientPICSProductInfoResponse.AppInfo apps = 1;
+	repeated uint32 unknown_appids = 2;
+	optional bool response_pending = 6;
+}
+
+// csgo/gcsdk_gcmessages.proto
+
+message CMsgSOCacheSubscribed {
+	message SubscribedType {
+		optional int32 type_id = 1;
+		repeated bytes object_data = 2;
+	}
+
+	repeated .CMsgSOCacheSubscribed.SubscribedType objects = 2;
+	optional fixed64 version = 3;
+}
+
+message CMsgClientHello {
+	optional uint32 version = 1;
+	optional uint32 client_session_need = 3;
+	optional uint32 client_launcher = 4;
+	optional uint32 steam_launcher = 9;
+}
+
+message CMsgClientWelcome {
+	optional uint32 version = 1;
+	repeated .CMsgSOCacheSubscribed outofdate_subscribed_caches = 3;
+}
+
+message CMsgConnectionStatus {
+	optional int32 status = 1; // GCConnectionStatus; default GCConnectionStatus_HAVE_SESSION = 0
+}
+
+message CMsgSOSingleObject {
+	optional int32 type_id = 2;
+	optional bytes object_data = 3;
+	optional fixed64 version = 4;
+}
+
+message CMsgSOMultipleObjects {
+	message SingleObject {
+		optional int32 type_id = 1;
+		optional bytes object_data = 2;
+	}
+
+	repeated .CMsgSOMultipleObjects.SingleObject objects_modified = 2;
+	optional fixed64 version = 3;
+}
+
+// csgo/base_gcmessages.proto
+
+message CSOEconItemAttribute {
+	optional uint32 def_index = 1;
+	optional uint32 value = 2;
+	optional bytes value_bytes = 3;
+}
+
+message CSOEconItem {
+	optional uint64 id = 1;
+	optional uint32 account_id = 2;
+	optional uint32 inventory = 3;
+	optional uint32 def_index = 4;
+	optional uint32 quantity = 5;
+	optional uint32 level = 6;
+	optional uint32 quality = 7;
+	optional uint32 flags = 8 [default = 0];
+	optional uint32 origin = 9;
+	optional string custom_name = 10;
+	repeated .CSOEconItemAttribute attribute = 12;
+	optional uint32 rarity = 19;
+}
+
+// The item action messages below are confirmed field for field by the 2026-12-19 capture of the
+// game (test/fixtures/gc, build 2000955).
+
+// k_EMsgGCNameItem 1006 (tool_item_id, subject_item_id, attr_value; attr_def unset) and
+// k_EMsgGCRemoveItemName 1030 (subject_item_id only).
+message CMsgModifyItemStringAttr {
+	optional uint64 tool_item_id = 1;
+	optional uint64 subject_item_id = 2;
+	optional uint32 attr_def = 3;
+	optional string attr_value = 4;
+}
+
+// k_EMsgGCApplySticker 1086: sticker apply (sticker_slot is the anchor), scrape (sticker_slot is
+// the storage slot), charm attach and detach.
+message CMsgApplySticker {
+	optional uint64 sticker_item_id = 1;
+	optional uint64 item_item_id = 2;
+	optional uint32 sticker_slot = 3;
+	optional uint32 baseitem_defidx = 4;
+	optional float sticker_wear = 5;
+	optional float sticker_rotation = 6;
+	optional float sticker_scale = 7;
+	optional float sticker_offset_x = 8;
+	optional float sticker_offset_y = 9;
+	optional float sticker_offset_z = 10;
+	optional float sticker_wear_target = 11;
+}
+
+// k_EMsgGCUseItemRequest 1025: the game uses a Charm Detachment Pack with item_id only.
+message CMsgUseItem {
+	optional uint64 item_id = 1;
+}
+
+// k_EMsgGCCraft 1002: the trade up; item ids unpacked, in the order the user added them.
+message CMsgCraftItemsRequest {
+	optional uint32 recipe_def = 1;
+	repeated uint64 craft_items = 2;
+}
+
+// Store purchases, field for field as the game sent them in the 2026-12-19 capture: 2510 writes
+// country "", language 0, currency 0 and supplemental_data 0 (no purchase_type); 2504 only txn_id. The GC answers 2511
+// and 2505. The game sends both requests with a source job id in the GC header.
+message CGCStorePurchaseInit_LineItem {
+	optional uint32 item_def_id = 1;
+	optional uint32 quantity = 2;
+	optional uint64 cost_in_local_currency = 3;
+	optional uint32 purchase_type = 4;
+	optional uint64 supplemental_data = 5;
+}
+
+message CMsgGCStorePurchaseInit {
+	optional string country = 1;
+	optional int32 language = 2;
+	optional int32 currency = 3;
+	repeated CGCStorePurchaseInit_LineItem line_items = 4;
+}
+
+message CMsgGCStorePurchaseInitResponse {
+	optional int32 result = 1;
+	optional uint64 txn_id = 2;
+	optional string url = 3;
+	repeated uint64 item_ids = 4;
+}
+
+message CMsgGCStorePurchaseFinalize {
+	optional uint64 txn_id = 1;
+}
+
+message CMsgGCStorePurchaseFinalizeResponse {
+	optional uint32 result = 1;
+	repeated uint64 item_ids = 2;
+}
+
+// The store price sheet (2500, answered by 2501). The game sent only `currency` = 0, with an
+// empty GC header, in the 2026-12-19 capture; `price_sheet` is Valve's LZMA header plus a raw
+// LZMA1 stream of binary KeyValues.
+message CMsgStoreGetUserData {
+	optional fixed32 price_sheet_version = 1;
+	optional int32 currency = 2;
+}
+
+message CMsgStoreGetUserDataResponse {
+	optional int32 result = 1;
+	optional int32 currency_deprecated = 2;
+	optional string country_deprecated = 3;
+	optional fixed32 price_sheet_version = 4;
+	optional bytes price_sheet = 8;
+}
+
+message CMsgGCClientVersionUpdated {
+	optional uint32 client_version = 1;
+}
+
+// csgo/cstrike15_gcmessages.proto
+
+message CSOAccountKeychainRemoveToolCharges {
+	optional uint32 charges = 1;
+}
+
+// csgo/econ_gcmessages.proto
+
+message CMsgCasketItem {
+	optional uint64 casket_item_id = 1;
+	optional uint64 item_item_id = 2;
+}
+
+message CMsgGCItemCustomizationNotification {
+	repeated uint64 item_id = 1;
+	optional uint32 request = 2;
+}

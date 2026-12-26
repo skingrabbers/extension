@@ -1,0 +1,30 @@
+{
+	"name": "skingrabbers-companion",
+	"version": "1.0.0",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"type": "module",
+	"packageManager": "bun@1.5.0",
+	"scripts": {
+		"build": "rm -rf dist && bunx --bun tsdown && bun run scripts/copy_static.ts && bun run scripts/check_dist.ts",
+		"build:dev": "SG_COMPANION_DEV=1 bun run build",
+		"dev:site": "bun dev/site.html",
+		"package": "SG_COMPANION_DEV=0 bun run build && bun run scripts/package.ts",
+		"test": "bun test --isolate"
+	},
+	"dependencies": {
+		"@bufbuild/protobuf": "2.17.0",
+		"effect": "4.2.1"
+	},
+	"devDependencies": {
+		"@bufbuild/buf": "1.76.0",
+		"@bufbuild/protoc-gen-es": "2.17.0",
+		"@types/bun": "1.5.0",
+		"@types/chrome": "0.2.9",
+		"@types/node": "25.9.5",
+		"@types/qrcode": "1.5.6",
+		"qrcode": "1.5.4",
+		"tsdown": "0.23.11",
+		"tslib": "2.9.1"
+	}
+}

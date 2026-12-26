@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Skin Grabbers extension</title>
+		<link rel="stylesheet" href="../ui.css" />
+		<style>
+			body { width: 340px; padding: 16px; display: grid; gap: 12px; }
+			.picker { display: flex; gap: 8px; }
+			select {
+				flex: 1; min-width: 0; min-height: 34px; padding: 0 10px;
+				border: 1px solid var(--line); border-radius: var(--radius-field);
+				background: var(--tint); color: var(--content); font: inherit; font-size: 13px;
+			}
+			select option { background: var(--base-200); color: var(--content); }
+			select:disabled { opacity: 0.5; }
+			select:focus-visible { outline: 2px solid var(--content); outline-offset: 2px; }
+			.icon { width: 34px; padding: 0; }
+			.icon svg { width: 15px; height: 15px; }
+			.confirm { display: grid; gap: 10px; padding: 12px; }
+			.terms { padding: 14px; outline: none; }
+			.terms form { display: grid; gap: 10px; }
+			.terms h2 { font-size: 15px; }
+			.terms p, .terms label { font-size: 13px; }
+			.terms label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+			.terms input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--primary); }
+			.terms :is(input, a):focus-visible { outline: 2px solid var(--content); outline-offset: 2px; }
+			.terms div { display: flex; justify-content: flex-end; gap: 8px; }
+			.confirm div { display: flex; justify-content: flex-end; gap: 8px; }
+			.qr { display: grid; justify-items: center; gap: 8px; padding: 14px; text-align: center; }
+			#qr { display: block; border-radius: var(--radius-field); }
+			.wide { width: 100%; }
+			details { border-top: 1px solid var(--line); padding-top: 10px; }
+			summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+			.log-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+			ol { max-height: 180px; overflow-y: auto; margin: 6px 0 0; padding: 0; list-style: none; font: 11px/1.5 ui-monospace, monospace; color: var(--muted); }
+			ol .warn { color: var(--warning); }
+			ol .error { color: var(--error); }
+		</style>
+	</head>
+	<body>
+		<div class="brand"><img src="../icons/icon48.png" alt="" />Skin Grabbers extension</div>
+
+		<div class="picker">
+			<select id="account" aria-label="Steam account"></select>
+			<button id="delete" class="btn icon" type="button" aria-label="Delete account" title="Delete account">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6M14 11v6" /></svg>
+			</button>
+		</div>
+
+		<div id="confirm" class="card confirm pop-in" role="group" aria-labelledby="confirm-text" hidden>
+			<p id="confirm-text"></p>
+			<p class="small muted">Deleting does not cancel the sign-in at Steam. If you think someone copied it, deauthorise all devices in your Steam Guard settings.</p>
+			<div>
+				<button id="confirm-cancel" class="btn btn-sm" type="button">Cancel</button>
+				<button id="confirm-delete" class="btn btn-sm btn-primary" type="button">Delete</button>
+			</div>
+		</div>
+
+		<button id="add" class="btn wide" type="button">Add account</button>
+		<div id="terms" class="card terms pop-in" role="group" aria-labelledby="terms-title" tabindex="-1" hidden>
+			<form id="terms-form">
+				<h2 id="terms-title">Before you add a Steam account</h2>
+				<p>The extension runs in your browser. It never asks for your Steam password, and your Steam sign-in is only ever sent to Steam.</p>
+				<p>Skin Grabbers is independent of Valve. Valve doesn't endorse third-party tools like this one and can restrict accounts that use them.</p>
+				<p>You are responsible for your account and items when you use it.</p>
+				<label>
+					<input id="terms-agree" type="checkbox" />
+					<span>I agree to the <a href="https://skingrabbers.com/terms" target="_blank" rel="noopener">Terms of use</a>.</span>
+				</label>
+				<div>
+					<button id="terms-cancel" class="btn btn-sm" type="button">Cancel</button>
+					<button id="terms-continue" class="btn btn-sm btn-primary" type="submit" disabled>Agree and continue</button>
+				</div>
+			</form>
+		</div>
+		<div id="qr-box" class="card qr pop-in" hidden>
+			<canvas id="qr" aria-label="Steam sign-in QR code"></canvas>
+			<p class="small muted">Scan with the Steam mobile app to add the account. The code expires after about 3 minutes.</p>
+		</div>
+		<p id="error" class="alert pop-in" role="alert" hidden></p>
+
+		<button id="disconnect" class="btn btn-primary wide" type="button" hidden>Disconnect</button>
+		<details>
+			<summary>Diagnostics</summary>
+			<div class="log-actions"><button id="copy-log" class="btn btn-ghost btn-sm" type="button">Copy</button></div>
+			<ol id="log"></ol>
+		</details>
+		<script src="popup.js"></script>
+	</body>
+</html>
